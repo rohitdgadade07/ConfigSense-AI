@@ -1,0 +1,5 @@
+interface FastEthernet0/2
+ switchport mode access
+ switchport access vlan 20
+!
+! Expected host VLAN for this demo: VLAN 10

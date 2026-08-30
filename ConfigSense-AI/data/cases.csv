@@ -1,0 +1,31 @@
+case_id,category,title,symptom,show_outputs,expected_fault,osi_layer,concept,severity
+CFG-001,VLAN,Wrong VLAN assignment,PC in VLAN 10 cannot communicate with another host.,show vlan brief: Fa0/2 is in VLAN 20; expected VLAN 10.,Incorrect access VLAN assignment,Layer 2,VLAN,Medium
+CFG-002,VLAN,Missing VLAN,Host port references a VLAN that does not exist.,show vlan brief: VLAN 30 is absent.,Required VLAN is missing,Layer 2,VLAN,Medium
+CFG-003,VLAN,Trunk VLAN restriction,Inter-switch traffic for VLAN 30 fails.,show interfaces trunk: VLAN 30 is not allowed.,Required VLAN is missing from trunk allowed list,Layer 2,Trunk,High
+CFG-004,VLAN,Native VLAN mismatch,Trunk communication is inconsistent.,show interfaces trunk: native VLAN differs between peers.,Native VLAN mismatch,Layer 2,Trunk,Medium
+CFG-005,IP,Wrong IP address,PC cannot reach its local subnet peer.,show running-config: host/interface has an incorrect address.,Incorrect IP address,Layer 3,IP Addressing,High
+CFG-006,IP,Wrong subnet mask,Host treats a local destination as remote.,Evidence: incorrect subnet mask configured.,Incorrect subnet mask,Layer 3,IP Addressing,Medium
+CFG-007,Gateway,Wrong default gateway,PC can reach local hosts but not remote network.,Evidence: wrong default gateway.,Default gateway mismatch,Layer 3,Gateway,High
+CFG-008,Interface,Interface shutdown,Connected device has no connectivity.,show ip interface brief: administratively down.,Interface is administratively down,Layer 2,Interface,High
+CFG-009,Interface,Wrong interface configuration,Expected interface is configured with wrong parameters.,show running-config: incorrect interface settings.,Interface configuration mismatch,Layer 2,Interface,Medium
+CFG-010,Routing,Missing static route,Remote network is unreachable.,show ip route: required network is absent.,Missing route,Layer 3,Routing,High
+CFG-011,Routing,Incorrect static route,Traffic follows the wrong next hop.,show ip route: incorrect next hop.,Incorrect static route,Layer 3,Routing,High
+CFG-012,OSPF,Missing OSPF network,Expected OSPF route is not learned.,show running-config: expected network missing from OSPF.,OSPF network statement missing,Layer 3,OSPF,High
+CFG-013,OSPF,Wrong OSPF area,Neighbor relationship does not form as expected.,Evidence: peer interfaces use different areas.,OSPF area mismatch,Layer 3,OSPF,High
+CFG-014,DHCP,DHCP pool error,Client does not receive an address.,show ip dhcp pool: incorrect network/pool settings.,DHCP pool configuration error,Layer 7,DHCP,Medium
+CFG-015,DHCP,Wrong DHCP gateway,Client receives an address but cannot reach remote networks.,DHCP binding shows incorrect default gateway.,DHCP default-router mismatch,Layer 3,DHCP,High
+CFG-016,DHCP,Excluded address issue,Expected addresses are unavailable to clients.,DHCP pool/exclusion configuration is inconsistent.,DHCP address allocation issue,Layer 7,DHCP,Medium
+CFG-017,DNS,DNS configuration issue,Client can ping an IP but hostname resolution fails.,DNS server setting is incorrect or missing.,DNS configuration issue,Layer 7,DNS,Medium
+CFG-018,ACL,ACL blocks traffic,Allowed application traffic cannot pass.,show access-lists: deny rule matches the traffic.,ACL blocks required traffic,Layer 3/4,ACL,High
+CFG-019,ACL,Wrong ACL network,ACL matches the wrong source network.,ACL contains incorrect source wildcard/network.,ACL source mismatch,Layer 3/4,ACL,High
+CFG-020,ACL,Wrong ACL direction,ACL is applied inbound instead of outbound.,show running-config: ACL direction differs from design.,ACL direction mismatch,Layer 3/4,ACL,High
+CFG-021,NAT,Missing NAT,Inside host cannot reach translated destination.,NAT configuration/translation is absent.,NAT configuration missing,Layer 3,NAT,High
+CFG-022,NAT,Inside/outside mismatch,NAT translations do not occur.,show running-config: interfaces have incorrect NAT roles.,NAT inside/outside mismatch,Layer 3,NAT,High
+CFG-023,Switchport,Wrong switchport mode,Expected access behavior is not working.,show running-config: port is trunk/access incorrectly.,Switchport mode mismatch,Layer 2,Switchport,Medium
+CFG-024,Port Security,Port security issue,Unauthorized/expected device is blocked.,show port-security: violation or wrong maximum.,Port-security configuration mismatch,Layer 2,Port Security,Medium
+CFG-025,IP,Duplicate IP,Intermittent connectivity occurs between hosts.,Evidence explicitly reports duplicate IP.,Duplicate IP address,Layer 3,IP Addressing,High
+CFG-026,Inter-VLAN,Inter-VLAN routing error,Hosts in different VLANs cannot communicate.,Router-on-a-stick/subinterface configuration is incorrect.,Inter-VLAN routing configuration error,Layer 3,Inter-VLAN Routing,High
+CFG-027,Server,Server gateway error,Server reaches local subnet but not remote clients.,Server default gateway is incorrect.,Server gateway mismatch,Layer 3,Gateway,High
+CFG-028,Interface,Disabled switch port,Host is connected but link is unavailable.,show ip interface brief: interface is administratively down.,Switch port disabled,Layer 2,Interface,High
+CFG-029,Routing,Network unreachable,Ping to remote network returns unreachable.,Evidence contains network unreachable.,Missing or incorrect route,Layer 3,Routing,High
+CFG-030,Combined,VLAN + routing error,VLAN host cannot reach remote server.,Evidence shows VLAN mismatch and missing route.,Multiple configuration errors,Layer 2/3,Combined,Critical

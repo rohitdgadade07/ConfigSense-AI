@@ -1,0 +1,7 @@
+VLAN Name                             Status    Ports
+1    default                          active    Fa0/1
+10   USERS                            active
+20   SERVERS                          active    Fa0/2
+
+Port      Name      Status       Vlan
+Fa0/2               connected    20

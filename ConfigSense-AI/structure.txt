@@ -1,0 +1,23 @@
+ConfigSense-AI
+├── ai/
+│   ├── diagnosis.py
+│   └── prompts.py
+├── dashboard/
+│   └── app.py
+├── data/
+│   ├── cases.csv
+│   ├── findings.csv
+│   └── reviews.csv
+├── evidence/
+├── packet_tracer/
+├── prompts/
+├── results/
+├── rule_checker/
+│   └── checker.py
+├── src/
+│   └── analytics.py
+├── tests/
+│   └── test_rules.py
+├── evidence_extractor.py
+├── requirements.txt
+└── README.md
